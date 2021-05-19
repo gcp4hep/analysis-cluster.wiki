@@ -21,7 +21,7 @@ cluster.scale(1)
 client = cluster.get_client()
 ```
 
-Instructions on the available images are [here](https://github.com/gcp4hep/analysis-cluster/wiki/Daskhub-images).
+> :memo: Instructions on the available images are [in the image section](https://github.com/gcp4hep/analysis-cluster/wiki/Daskhub-images).
 
 It's also possible to create a cluster by clicking on `CLUSTERS ... +NEW` on the left panels. However 
 this will generate a LOCAL cluster, i.e. living in your personal Jupyter pod.
@@ -65,7 +65,7 @@ for cluster in clusters:
 
 If you want to interact with DaskGateway directly through python:
 1. Generate a JupyterHub token from `http://<JupyterHub address>/hub/token` and save it.
-1. Then from your console connect to Dask. The IP is the Dask Gateway IP, NOT the IP for JupyterHub.
+1. Then from your console connect to Dask. Dask is available from `http://dask.gcp4hep.org/`. Do NOT use the host/IP for JupyterHub in this case.
 ```
 export JUPYTERHUB_API_TOKEN=<YOUR TOKEN>
 [user@machine gke-dask]# python3
