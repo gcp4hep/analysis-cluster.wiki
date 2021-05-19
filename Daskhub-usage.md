@@ -1,5 +1,4 @@
-Below you will find information on how to use our Jupyter Hub and Dask Gateway instance, including basic snippets to get you started. 
-Further Dask usage needs to be consulted in the official Dask pages. 
+Below you will find information on how to use our Dask Gateway instance, including basic snippets to get you started. You can either use it from JupyterHub or directly through python.
 
 ### JupyterHub
 
@@ -73,8 +72,9 @@ Python 3.6.8 (default, Nov 16 2020, 16:55:22)
 [GCC 4.8.5 20150623 (Red Hat 4.8.5-44)] on linux
 Type "help", "copyright", "credits" or "license" for more information.
 >>> from dask_gateway import Gateway
->>> gateway = Gateway("http://<DASK GATEWAY IP>/services/dask-gateway", auth='jupyterhub')
->>> cluster = gateway.new_cluster(image='fbarreir/daskgateway:latest')
+>>> gateway = Gateway("http://dask.gcp4hep.org/services/dask-gateway", auth='jupyterhub')
+>>> cluster = gateway.new_cluster(image='xxx/yyy:zzz')
 >>> client = cluster.get_client()
 >>> # RUN YOUR COMPUTATION
 ```
+> :memo: Remember that client (wherever you are running python) and the worker image need to match and have compatible libraries installed. Our images are listed [here](https://github.com/gcp4hep/analysis-cluster/wiki/Daskhub-images), but you can run any other image you want that matches your client. 
