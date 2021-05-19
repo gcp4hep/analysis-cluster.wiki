@@ -1,29 +1,29 @@
 ### Usage
 
-Below you will find information on how to use the Dask Gateway installation and basic snippets for getting you started. 
+Below you will find information on how to use our Jupyter Hub and Dask Gateway instance, including basic snippets to get you started. 
 Further Dask usage needs to be consulted in the official Dask pages. 
 
-#### Through JupyterHub
+#### JupyterHub
 
-You need to request a JupyterHub user account and link to the cluster administrator.
+Our JupyterHub instance is available under [http://jupyter.gcp4hep.org](http://jupyter.gcp4hep.org). You need a local JupyterHub user account in order to access it.
 
-Each user runs on an independent pod. For example the current image is `pangeo/base-notebook:2020.11.06`, but this
-will evolve over time. At this stage we have not evaluated possibilities of providing different images and/or `conda` environments. 
+Each notebook runs on an independent pod. When starting up JupyterHub, the user will be given a selection of available images.
 
-Each user is assigned a 10GB disk for his personal files.
+Each user is assigned a 10GB disk for his personal files. This disk is persistent and mounted to the user's home directory. Anything outside the home directory is cleaned up when the notebook is stopped.
 
 ##### Basic creation and shutdown of a Dask cluster
 
 The following figure illustrates a basic example. 
-1. You connect to the gateway (no configuration needed!), create a cluster and get the client. You can scale the cluster
+1. You connect to the gateway, create a cluster and get the client. You have to scale the cluster in order to start up a worker.
 to the required size.
 ```
 from dask_gateway import GatewayCluster
 cluster = GatewayCluster(worker_cores=1, worker_memory=2, image="xxx/yyy:zzz")
+cluster.scale(1)
 client = cluster.get_client()
 ```
-It's also possible to create a cluster by clicking on `CLUSTERS ... +NEW` on the left panels. However currently 
-this will generate a LOCAL cluster, i.e. living in your JupyterHub pod.
+It's also possible to create a cluster by clicking on `CLUSTERS ... +NEW` on the left panels. However 
+this will generate a LOCAL cluster, i.e. living in your personal Jupyter pod.
 
 2. You will get a `Dashboard` URL. Copy paste it (including the IP!) to the top-left Dask widget, if you want to enable
    fancy displays.
