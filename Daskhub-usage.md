@@ -35,7 +35,7 @@ this will generate a LOCAL cluster, i.e. living in your JupyterHub pod.
 cluster.shutdown()
 ```
 
-![Hello](https://github.com/gcp4hep/analysis-cluster/blob/main/daskhub/images/dg_basic.png)
+![Hello](https://github.com/gcp4hep/analysis-cluster/blob/main/daskhub/media/dg_basic.png)
 
 #### Dask cluster management
 
