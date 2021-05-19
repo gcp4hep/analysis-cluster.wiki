@@ -1,4 +1,6 @@
-CVMFS is installed on the Kubernetes cluster and mounted both to the Jupyter notebooks and Dask worker pods (not sure if the latter is required). This allows you to interact with ATLAS tools from the Jupyter command line.
+CVMFS is installed on the Kubernetes cluster and mounted both to the Jupyter notebooks and Dask worker pods (not sure if the latter is required). This allows you to interact with ATLAS tools from the Jupyter command line. 
+
+> :information_desk_person: Some more testing of the CVMFS setup and configuration of all tools is required.
 
 ### Setting up ATLAS environment from Jupyter
 The basic ATLAS setup (similarly to how it's done on lxplus) is done through:
