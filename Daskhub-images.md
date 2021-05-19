@@ -18,8 +18,8 @@ Currently we are uploading images to the European GCP image repository (`eu.gcr.
 When starting JupyterHub, you will be given the choice of the client image. The choices are explained further below.
 ![Image selection](https://raw.githubusercontent.com/gcp4hep/analysis-cluster/main/daskhub/media/jh_image_selection.png)
 
-If you chose `pyHEP environment` and want to start a dask cluster, please use `eu.gcr.io/gke-dev-311213/dask-gateway-coffea:20210518` for your workers. 
-If you chose `ML environment` and want to start a dask cluster, please use `eu.gcr.io/gke-dev-311213/dask-gateway-ml:20210518. 
+* If you chose `pyHEP environment` and want to start a dask cluster, please use `eu.gcr.io/gke-dev-311213/dask-gateway-coffea:20210518` for your workers. 
+* If you chose `ML environment` and want to start a dask cluster, please use `eu.gcr.io/gke-dev-311213/dask-gateway-ml:20210518. 
 
 ```
 from dask_gateway import GatewayCluster
