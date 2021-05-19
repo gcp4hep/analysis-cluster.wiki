@@ -1,9 +1,7 @@
-### Usage
-
 Below you will find information on how to use our Jupyter Hub and Dask Gateway instance, including basic snippets to get you started. 
 Further Dask usage needs to be consulted in the official Dask pages. 
 
-#### JupyterHub
+### JupyterHub
 
 Our JupyterHub instance is available under [http://jupyter.gcp4hep.org](http://jupyter.gcp4hep.org). You need a local JupyterHub user account in order to access it.
 
@@ -11,7 +9,7 @@ Each notebook runs on an independent pod. When starting up JupyterHub, the user 
 
 Each user is assigned a 10GB disk for his personal files. This disk is persistent and mounted to the user's home directory. Anything outside the home directory is cleaned up when the notebook is stopped.
 
-##### Basic creation and shutdown of a Dask cluster
+#### Basic creation and shutdown of a Dask cluster
 
 The following figure illustrates a basic example. 
 1. You connect to the gateway, create a cluster and get the client. You have to scale the cluster in order to start up a worker.
@@ -37,7 +35,7 @@ cluster.shutdown()
 
 ![Hello](https://github.com/gcp4hep/analysis-cluster/blob/main/daskhub/media/dg_basic.png)
 
-##### Dask cluster management
+#### Dask cluster management
 
 > :warning: Please use the system carefully and don't leave idle clusters around
 
@@ -60,7 +58,7 @@ for cluster in clusters:
     gateway.stop_cluster(cluster.name)
 ```
 
-#### Interact directly with Dask Gateway
+### Interact directly with Dask Gateway
 
 If you want to interact with DaskGateway directly through python:
 1. Generate a JupyterHub token from `http://<JupyterHub address>/hub/token` and save it.
