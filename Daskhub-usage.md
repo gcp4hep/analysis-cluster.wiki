@@ -1,9 +1,9 @@
-## Usage
+### Usage
 
 Below you will find information on how to use the Dask Gateway installation and basic snippets for getting you started. 
 Further Dask usage needs to be consulted in the official Dask pages. 
 
-### Through JupyterHub
+#### Through JupyterHub
 
 You need to request a JupyterHub user account and link to the cluster administrator.
 
@@ -12,7 +12,7 @@ will evolve over time. At this stage we have not evaluated possibilities of prov
 
 Each user is assigned a 10GB disk for his personal files.
 
-#### Basic creation and shutdown of a Dask cluster
+##### Basic creation and shutdown of a Dask cluster
 
 The following figure illustrates a basic example. 
 1. You connect to the gateway (no configuration needed!), create a cluster and get the client. You can scale the cluster
@@ -37,7 +37,7 @@ cluster.shutdown()
 
 ![Hello](https://github.com/gcp4hep/analysis-cluster/blob/main/daskhub/media/dg_basic.png)
 
-#### Dask cluster management
+##### Dask cluster management
 
 > :warning: Please use the system carefully and don't leave idle clusters around
 
@@ -60,7 +60,7 @@ for cluster in clusters:
     gateway.stop_cluster(cluster.name)
 ```
 
-### Interact directly with Dask Gateway
+#### Interact directly with Dask Gateway
 
 If you want to interact with DaskGateway directly through python:
 1. Generate a JupyterHub token from `http://<JupyterHub address>/hub/token` and save it.
