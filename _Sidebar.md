@@ -2,6 +2,6 @@
 
 DaskHub pages
 | :--- | 
-| [Installaion](Daskhub-installation) |
+| [Installation](Daskhub-installation) |
 | [Images](Daskhub-images) |
 | [Usage](Daskhub-usage) |
