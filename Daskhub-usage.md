@@ -20,10 +20,13 @@ cluster = GatewayCluster(worker_cores=1, worker_memory=2, image="xxx/yyy:zzz")
 cluster.scale(1)
 client = cluster.get_client()
 ```
+
+Instructions on the available images are [here](https://github.com/gcp4hep/analysis-cluster/wiki/Daskhub-images).
+
 It's also possible to create a cluster by clicking on `CLUSTERS ... +NEW` on the left panels. However 
 this will generate a LOCAL cluster, i.e. living in your personal Jupyter pod.
 
-2. You will get a `Dashboard` URL. Copy paste it (including the IP!) to the top-left Dask widget, if you want to enable
+2. You will get a `Dashboard` URL. Copy paste it (including the IP/hostname part) to the top-left Dask widget, if you want to enable
    fancy displays.
 
 2. Run your computation, in this example interact with a dask array.
