@@ -15,4 +15,4 @@ This is a selection of images to kickstart the activity and we need to gain some
 Currently we are uploading images to the European GCP image repository (`eu.gcr.io`/`gke-dev-311213`/`image`:`tag`), so that the images are close to the compute cluster. The process to upload images to GCP image repository is the same as to any other repository, but you will have to install `gcloud` SDK and configure your docker configuration using https://cloud.google.com/sdk/gcloud/reference/auth/configure-docker.
 
 When starting JupyterHub, you will be given the choice of image:
-![Image selection](https://raw.githubusercontent.com/gcp4hep/analysis-cluster/main/daskhub/media/dg_basic.png)
+![Image selection](https://raw.githubusercontent.com/gcp4hep/analysis-cluster/main/daskhub/media/jh_image_selection.png)
