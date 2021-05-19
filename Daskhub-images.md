@@ -13,6 +13,7 @@ cluster = GatewayCluster(image="xxx/yyy:zzz"...)
 ...
 ```
 
+### Available images
 
 We are building on top of the default images available for Daskhub. We are building a selection of images to kickstart the activity and we need to gain some experience with the dependencies and also image generation. Adding new dependencies (in particular with Conda) and uploading it to the image repository requires a lot of patience, so requests for new images need to be streamlined.
 
