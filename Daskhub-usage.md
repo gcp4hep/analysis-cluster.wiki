@@ -77,13 +77,3 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> client = cluster.get_client()
 >>> # RUN YOUR COMPUTATION
 ```
-
-### User and worker environment
-
-User and worker environment need to match. That means if you are using a particular package, compatible versions of it need to be installed on your user environment (e.g. your jupyter session or your python client) and the Dask workers. In the case of a LOCAL cluster client and workers run on the same environment and you don't need to pay attention on matching environments. 
-
-We are currently exploring the best way to have a stable setup that covers the requirements of the users (but we need to know what the users want).
-
-| Jupyter image | Conda env | Worker image | Description |
-| ------------- | ------------- | ----- | ----- |
-| [pangeo/base-notebook:2020.11.06](https://github.com/pangeo-data/pangeo-docker-images) | notebook | [daskgateway/dask-gateway:0.9.0](https://github.com/dask/dask-gateway/tree/main/dask-gateway) | Basic Dask installation |
