@@ -45,7 +45,7 @@ It can be recommendable to run the Dask setup with multiple node pools with diff
 ![Worker Node Pool](https://github.com/gcp4hep/analysis-cluster/raw/main/daskhub/media/worker-nodepool.png)
 
 In order to set it up:
-1. Create the second node pool enabling preemptible nodes (if you want) and your desired autoscaling limits. Under metadata add the taint `NoSchedule` for `dask=worker`. The name is arbitrary, but it has to match the values.yaml template.
+1. Create the second node pool enabling preemptible nodes (if you want) and your desired autoscaling limits. Under metadata add the taint `NoSchedule` for `dask=worker`. The name is arbitrary, but it has to match the toleration defined for the worker pods in the values.yaml template.
 1. Add the toleration under the worker configuration in the values.yaml configuration. Our sample configuration already includes the toleration.
 1. Edit the CVMFS daemonset to include and add the following toleration snippet inside the CVMFS container template. Otherwise those nodes will not mount CVMFS (you might not care).
 ```
