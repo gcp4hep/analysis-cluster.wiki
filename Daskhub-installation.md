@@ -57,7 +57,7 @@ $ kubectl edit daemonset cvmfs-nodeplugin -n cvmfs
         operator: Equal
         value: worker
 ```
-1. Autoscaling for this node pool works only if you define pod disruption budgets:
+4. Autoscaling for this node pool works only if you define pod disruption budgets:
 
 ```
 kubectl create poddisruptionbudget konnectivity-agent --namespace=kube-system --selector k8s-app=konnectivity-agent --max-unavailable 1
