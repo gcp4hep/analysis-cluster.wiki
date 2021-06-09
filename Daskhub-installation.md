@@ -30,3 +30,41 @@ more advanced option (e.g. OAuth).
 * We have added CVMFS to the workers in the Dask cluster as well, although I believe it might be required in the Jupyter pod only.
 
 * optionHandler: by default Dask Gateway does not allow users to overwrite worker size (CPU, memory)  or image configuration. This has to be enabled explicitly.
+
+### Optional Node Pool settings
+It can be recommendable to run the Dask setup with multiple node pools with different quality of service:
+* Main node pool with standard (non-preemptible) nodes. At the moment it's defined to be static.  This is the default pool and will host the critical pods that do not tolerate interruption well:
+  * Jupyter Hub: necessary for running the Jupyter service
+  * Jupyter Notebook: it's not nice to kill the notebook while a user is working on it
+  * Dask Gateway: necessary for running the Dask Gateway interface
+  * Dask Scheduler: main component of each Dask cluster. If we loose it, we loose track of the whole task.
+  * Dask Workers: can be scheduled to fill up the main node pool. Excess will spill over to the Worker node pool.
+
+* Worker node pool with preemptible nodes. This node pool has a taint and only pods that tolerate it will be scheduled to the cluster. Dask has fault tolerance built in. If a worker pod is lost, the scheduler will replace it with a new worker pod. The work done by the worker is lost, but not the whole task.
+
+![Worker Node Pool](https://github.com/gcp4hep/analysis-cluster/raw/main/daskhub/media/worker-nodepool.png)
+
+In order to set it up:
+1. Create the second node pool enabling preemptible nodes (if you want) and your desired autoscaling limits. Under metadata add the taint `NoSchedule` for `dask=worker`. The name is arbitrary, but it has to match the values.yaml template.
+1. Add the toleration under the worker configuration in the values.yaml configuration. Our sample configuration already includes the toleration.
+1. Edit the CVMFS daemonset to include and add the following toleration snippet inside the CVMFS container template. Otherwise those nodes will not mount CVMFS (you might not care).
+```
+$ kubectl edit daemonset cvmfs-nodeplugin -n cvmfs
+...
+      tolerations:
+      - effect: NoSchedule
+        key: dask
+        operator: Equal
+        value: worker
+```
+1. Autoscaling for this node pool works only if you define pod disruption budgets:
+
+```
+kubectl create poddisruptionbudget konnectivity-agent --namespace=kube-system --selector k8s-app=konnectivity-agent --max-unavailable 1
+kubectl create poddisruptionbudget kube-dns --namespace=kube-system --selector k8s-app=kube-dns --max-unavailable 1
+kubectl create poddisruptionbudget event-exporter-gke --namespace=kube-system --selector k8s-app=event-exporter-gke --max-unavailable 1
+kubectl create poddisruptionbudget metrics-server --namespace=kube-system --selector k8s-app=metrics-server --max-unavailable 1
+kubectl create poddisruptionbudget konnectivity-agent-autoscaler --namespace=kube-system --selector k8s-app=konnectivity-agent-autoscaler --max-unavailable 1
+```
+
+
