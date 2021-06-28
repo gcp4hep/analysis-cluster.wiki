@@ -1,4 +1,4 @@
-CVMFS is installed on the Kubernetes cluster and mounted both to the Jupyter notebooks and Dask worker pods (not sure if the latter is required). This allows you to interact with ATLAS tools from the Jupyter command line.
+CVMFS is installed on the Kubernetes cluster and mounted both to the Jupyter notebooks. This allows you to interact with ATLAS tools from the Jupyter command line.
 
 The available repositories are:
 * `atlas.cern.ch`
