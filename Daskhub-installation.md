@@ -67,4 +67,9 @@ kubectl create poddisruptionbudget metrics-server --namespace=kube-system --sele
 kubectl create poddisruptionbudget konnectivity-agent-autoscaler --namespace=kube-system --selector k8s-app=konnectivity-agent-autoscaler --max-unavailable 1
 ```
 
+* Critical GPU node pool. You can add node pools with different GPU flavours to your K8S cluster. For the GPU profiles you need to include the necessary changes:
+- GKE will only schedule pods to these nodes when the resource requests/limits specify they need an NVIDIA GPU. 
+- Use node selectors to direct the pods to specific GPUs families.
+Since these nodes are started specifically for the user, it takes around 10 minutes to be ready (start VM and add it to the K8S cluster, install CVMFS, download the large-ish ML image).
 
+* Worker GPU node pool can be added in order to run Dask clusters with multiple GPUs. At the time of this writing, we do not have a lot of experience with the usage Tensorflow across a Dask cluster.
