@@ -19,7 +19,10 @@ cluster = GatewayCluster(worker_cores=1, worker_memory=2, image="xxx/yyy:zzz")
 cluster.scale(1)
 client = cluster.get_client()
 ```
-
+If you want to run a Dask GPU cluster, please add the optional `num_gpus=1` argument (set it to `1`, other numbers are not supported).
+```
+cluster = GatewayCluster(worker_cores=1, worker_memory=2, image="xxx/yyy:zzz", num_gpus=1)
+```
 > :memo: Instructions on the available images are [in the image section](https://github.com/gcp4hep/analysis-cluster/wiki/Daskhub-images).
 
 It's also possible to create a cluster by clicking on `CLUSTERS ... +NEW` on the left panels. However 
