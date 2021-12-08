@@ -21,7 +21,7 @@ This table summarizes the images with matching environments.
 
 | Jupyter image | Name | Description |
 | ------------- | ------------- | ----- |
-| [eu.gcr.io/gke-dev-311213/jupyter-ml-gpu:20211129](https://github.com/gcp4hep/analysis-cluster/tree/main/daskhub/docker/jupyter-ml) | ML environment |  Includes root, tensorflow, keras, flatbuffers, joblib, pillow, pytz, scikit-learn, scipy, energyflow, root-numpy, sklearn, awkward, uproot on top of the default pangeo image.|
+| [eu.gcr.io/gke-dev-311213/jupyter-ml-gpu:20211208](https://github.com/gcp4hep/analysis-cluster/tree/main/daskhub/docker/jupyter-ml) | ML environment |  Includes root, tensorflow, keras, flatbuffers, joblib, pillow, pytz, scikit-learn, scipy, energyflow, root-numpy, sklearn, awkward, uproot on top of the default pangeo image.|
 | [eu.gcr.io/gke-dev-311213/jupyter-physlite:20210622](https://github.com/gcp4hep/analysis-cluster/tree/main/daskhub/docker/jupyter-physlite) | PHYSLITE environment |  Includes PHYSLITE SW (numpy h5py numba uproot awkward pyarrow coffea aiohttp).|
 
 
