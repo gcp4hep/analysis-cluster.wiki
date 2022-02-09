@@ -2,7 +2,7 @@ Below you will find information on how to use our Dask Gateway instance, includi
 
 ### JupyterHub
 
-Our JupyterHub instance is available under [http://jupyter.gcp4hep.org](http://jupyter.gcp4hep.org). You need a local JupyterHub user account in order to access it.
+Our JupyterHub instance is available under [http://jupyter.gcp4hep.org](http://jupyter.gcp4hep.org). Authentication is through `ATLAS IAM`, so anybody in ATLAS should be able to connect.
 
 Each notebook runs on an independent pod. When starting up JupyterHub, the user will be given a selection of available images.
 
