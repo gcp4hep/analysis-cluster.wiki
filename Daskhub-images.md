@@ -22,7 +22,7 @@ This table summarizes the images with matching environments.
 | Jupyter image | Name | Description |
 | ------------- | ------------- | ----- |
 | [eu.gcr.io/gke-dev-311213/jupyter-ml-gpu:20211209](https://github.com/gcp4hep/analysis-cluster/tree/main/daskhub/docker/jupyter-ml) | ML environment |  Includes root, tensorflow, keras, flatbuffers, joblib, pillow, pytz, scikit-learn, scipy, energyflow, root-numpy, sklearn, awkward, uproot on top of the default pangeo image.|
-| [eu.gcr.io/gke-dev-311213/jupyter-physlite:20210622](https://github.com/gcp4hep/analysis-cluster/tree/main/daskhub/docker/jupyter-physlite) | PHYSLITE environment |  Includes PHYSLITE SW (numpy h5py numba uproot awkward pyarrow coffea aiohttp).|
+| [eu.gcr.io/gke-dev-311213/jupyter-physlite:20210709](https://github.com/gcp4hep/analysis-cluster/tree/main/daskhub/docker/jupyter-physlite) | PHYSLITE environment |  Includes PHYSLITE SW (numpy h5py numba uproot awkward pyarrow coffea aiohttp).|
 
 
 Currently we are uploading images to the European GCP image repository (`eu.gcr.io`/`gke-dev-311213`/`image`:`tag`), so that the images are close to the compute cluster. The process to upload images to GCP image repository is the same as to any other repository, but you will have to install `gcloud` SDK and configure your docker configuration using https://cloud.google.com/sdk/gcloud/reference/auth/configure-docker.
