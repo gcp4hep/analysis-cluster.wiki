@@ -10,7 +10,11 @@ Each notebook runs on an independent pod. When starting up JupyterHub, the user 
 
 The user on the notebook is `jovyan` (the inhabitants of Jupiter) and the home directory is `/home/jovyan`. 
 
-The home directory is mapped to a private, persistent 10GB disk for personal files. When appropriate, the user disk can be expanded to a larger size by the administrator. Anything outside the home directory is cleaned up when the notebook is stopped.
+The home directory is mapped to a private, persistent 10GB disk for personal files. When appropriate, the user disk can be expanded to a larger size by the administrator. 
+
+Users can install additional packages in their home directory, e.g. through `pip install --user <package>`.
+
+Anything outside the home directory is cleaned up when the notebook is stopped.
 
 #### Basic creation and shutdown of a Dask cluster
 
