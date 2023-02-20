@@ -6,7 +6,11 @@ Our JupyterHub instance is available under [http://jupyter.gcp4hep.org](http://j
 
 Each notebook runs on an independent pod. When starting up JupyterHub, the user will be given a selection of available images.
 
-Each user is assigned a 10GB disk for his personal files. This disk is persistent and mounted to the user's home directory. Anything outside the home directory is cleaned up when the notebook is stopped.
+#### Jupyter notebook user and home directory: jovyan
+
+The user on the notebook is `jovyan` (the inhabitants of Jupiter) and the home directory is `/home/jovyan`. 
+
+The home directory is mapped to a private, persistent 10GB disk for personal files. When appropriate, the user disk can be expanded to a larger size by the administrator. Anything outside the home directory is cleaned up when the notebook is stopped.
 
 #### Basic creation and shutdown of a Dask cluster
 
