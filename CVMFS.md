@@ -3,11 +3,8 @@ CVMFS is installed on the Kubernetes cluster and mounted to the Jupyter notebook
 The available repositories are:
 * `atlas.cern.ch`
 * `atlas-condb.cern.ch`
-* `atlas-nightlies.cern.ch`
 * `grid.cern.ch`
 * `sft.cern.ch`
-* `sft-nightlies.cern.ch`
-* `unpacked.cern.ch`
 
 > :information_desk_person: More testing of the CVMFS setup and configuration of all tools would be desirable.
 
