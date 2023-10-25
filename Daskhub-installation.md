@@ -19,8 +19,7 @@ openssl rand -hex 32
 
 #### JupyterHub
 
-* Users and administrators for JupyterHub are added to the configuration file, until there is a
-more advanced option (e.g. OAuth).
+* JupyterHub is connected to ATLAS IAM. Users are created automatically the first time they connect.
 * We can define the default and a list of alternative images. More details on images in the Daskhub image section
 * CVMFS can be installed on the cluster following [these instructions](https://github.com/PanDAWMS/prp-osg-cvmfs) and then mounted to the Jupyter pods
 
